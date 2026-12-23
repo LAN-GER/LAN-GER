@@ -6,7 +6,7 @@ on:
     - cron: '17 0 * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/contribution-snake.yml']
+    paths: ['.github/workflows/contribution-snake.yml', '.github/snake/**']
 
 concurrency:
   group: contribution-snake
@@ -19,6 +19,10 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
       - name: Draw the contribution calendar in light and dark colors
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
@@ -27,12 +31,17 @@ jobs:
             dist/snake.svg?color_snake=#C63321&color_dots=#F1EFE8,#D7D4CB,#A8A69D,#73766D,#353831
             dist/snake-dark.svg?palette=github-dark&color_snake=#FF745E&color_dots=#252823,#474C43,#70766B,#A5AA9B,#D9DCCD
 
+      - name: Render desktop and mobile calendars from the new contribution data
+        run: python3 .github/snake/render.py dist
+
       - name: Publish updated images to the snake-assets branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test -s dist/snake.svg
           test -s dist/snake-dark.svg
+          test -s dist/orbit-snake.svg
+          test -s dist/orbit-snake-mobile.svg
           gh auth setup-git
           git init --quiet --initial-branch=snake-assets published
           cd published
@@ -43,7 +52,8 @@ jobs:
             git merge --ff-only FETCH_HEAD
           fi
           cp ../dist/snake.svg ../dist/snake-dark.svg .
-          git add -- snake.svg snake-dark.svg
+          cp ../dist/orbit-snake.svg ../dist/orbit-snake-mobile.svg .
+          git add -- snake.svg snake-dark.svg orbit-snake.svg orbit-snake-mobile.svg
           if git diff --cached --quiet; then
             exit 0
           fi
