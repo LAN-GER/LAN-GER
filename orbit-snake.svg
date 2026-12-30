@@ -896,6 +896,7 @@
 <g transform="translate(1146 131)"><g class="running" style="animation-name:collect28"><circle r="5.6" fill="#121311" opacity="0.48"/></g><circle class="rest running" fill="none" stroke="#EF381A" stroke-width="1.65" r="10" style="animation-name:ring28"/><circle class="rest running" fill="#EF381A" r="3.35" style="animation-name:trail28"/></g>
 <circle cx="1146" cy="152" r="3.25" fill="#CBCBC4"/>
 <g transform="translate(1146 152)"><g class="running" style="animation-name:collect59"><circle r="6.7" fill="#121311" opacity="0.68"/></g><circle class="rest running" fill="none" stroke="#EF381A" stroke-width="1.65" r="10" style="animation-name:ring59"/><circle class="rest running" fill="#EF381A" r="3.35" style="animation-name:trail59"/></g>
+<circle cx="1146" cy="173" r="3.25" fill="#CBCBC4"/>
 <g class="snake running" transform="translate(201 131)" style="animation-delay:-0.75s">
 <circle cx="0" cy="0" r="1.9" fill="#EF381A"/>
 </g>
